@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Bstar's World | Music and moments from everywhere I've been</title>
+  <meta name="description" content="Spin the globe and tap a glowing dot to see everywhere Bstar has made music and moments, then press play on the full discography." />
+  <meta property="og:title" content="Bstar's World" />
+  <meta property="og:description" content="Everywhere I've made music and moments, on one spinning globe." />
+  <meta property="og:url" content="https://bstarsworld.com/" />
+  <meta name="theme-color" content="#020615" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:image" content="https://bstarsworld.com/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="globe"></div>
+  <div id="loading">Loading the world…</div>
+
+  <header>
+    <h1><span class="logo" role="img" aria-label="Bstar's World"></span></h1>
+    <p class="sub">Everywhere I've made music and moments. Spin the globe, tap a glowing dot, and press play below.</p>
+    <div id="stats"></div>
+    <div id="filters" role="group" aria-label="Show">
+      <button data-f="all" class="on">All</button>
+      <button data-f="music"><i style="background:#ff4fd8"></i>Music</button>
+      <button data-f="moments"><i style="background:#38e8ff"></i>Moments</button>
+    </div>
+  </header>
+
+  <aside id="places">
+    <button id="toggle-list">Places</button>
+    <nav id="list" aria-label="Places"></nav>
+  </aside>
+
+  <section id="panel" aria-live="polite"></section>
+  <section id="player" aria-label="Bstar's music"></section>
+  <div id="tip" hidden></div>
+
+  <footer>
+    <a href="https://www.instagram.com/bstarsworld/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.youtube.com/@BstarsWorld" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://music.youtube.com/@BstarsWorld" target="_blank" rel="noopener">YouTube Music</a>
+    <a href="https://soundcloud.com/bstarsworld" target="_blank" rel="noopener">SoundCloud</a>
+    <a href="https://www.facebook.com/bstarsworld/" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://www.instagram.com/pressersradio/" target="_blank" rel="noopener">Pressers Radio</a>
+  </footer>
+
+  <noscript><p style="color:#fff;padding:2rem">Bstar's World is an interactive 3D globe of everywhere Bstar has made music and moments. Please turn on JavaScript to spin it.</p></noscript>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
