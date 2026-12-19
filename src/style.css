@@ -152,3 +152,6 @@ footer a:hover { color: var(--ink); }
   #panel.open { transform: none; }
   footer { left: 12px; right: 12px; bottom: 12px; max-width: none; justify-content: center; gap: 4px 12px; font-size: 11px; }
 }
+
+/* text for search engines and screen readers, hidden on screen (the logo shows it) */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
