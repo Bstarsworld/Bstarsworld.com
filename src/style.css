@@ -87,16 +87,37 @@ i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; box-shad
 
 /* discography player */
 #player {
-  position: fixed; left: 50%; bottom: 52px; transform: translateX(-50%); width: min(360px, calc(100vw - 24px)); z-index: 2;
+  --w: min(360px, calc(100vw - 24px));
+  position: fixed; right: calc(50% - var(--w) / 2); bottom: 52px; width: var(--w); max-height: calc(100dvh - 16px); z-index: 2;
   display: flex; flex-direction: column; border-radius: 20px; border: 1px solid var(--line); background: var(--glass); overflow: hidden;
   backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
 }
 #panel { z-index: 3; }
-#player { transition: opacity 0.3s, visibility 0.3s; }
+#player { transition: opacity 0.3s, visibility 0.3s, right 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+#player.moved { transition: opacity 0.3s, visibility 0.3s; }
+/* Wide screens: it waits in the bottom right corner, clear of the globe, and slides over when a place card opens there. */
+@media (min-width: 1141px) { body:not(.panel-open) #player { right: 28px; } }
+/* top strip: drag handle + close */
+.pl-top { position: relative; flex: none; height: 34px; }
+.pl-top, .pl-bar { touch-action: none; user-select: none; -webkit-user-select: none; }
+.pl-grip { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: grab; }
+.pl-grip::before { content: ''; display: block; width: 44px; height: 5px; margin: 0 auto; border-radius: 3px; background: rgba(140, 200, 255, 0.38); transition: background 0.2s; }
+.pl-grip:hover::before, .dragging .pl-grip::before { background: var(--cyan); }
+.pl-x { position: absolute; top: 0; right: 0; width: 48px; height: 34px; padding: 0; border: 0; background: none; color: var(--ink); font-size: 15px; }
+.pl-x:hover { background: rgba(140, 200, 255, 0.14); }
+#player.dragging, #player.dragging * { cursor: grabbing; }
+#player.pressed iframe { pointer-events: none; }
+.pl-grip:focus-visible, .pl-x:focus-visible, .pl-pill:focus-visible { outline: 2px solid var(--cyan); outline-offset: -3px; border-radius: 20px; }
+/* closed: just a small button to bring it back */
+.pl-pill { display: none; padding: 10px 0; border: 0; background: none; font-size: 14px; }
+#player.closed { --w: 104px; border-radius: 999px; }
+#player.closed > :not(.pl-pill) { display: none !important; }
+#player.closed > .pl-pill { display: block; }
+#player.closed > .pl-pill:hover { background: rgba(255, 79, 216, 0.18); }
 /* The player steps aside (still playing) whenever a place card or the places list would cover it. */
 @media (max-width: 1140px) { .panel-open #player { opacity: 0; visibility: hidden; } }
 @media (max-width: 960px) { .list-open #player { opacity: 0; visibility: hidden; } }
-.pl-video { display: none; aspect-ratio: 16 / 9; background: #000; }
+.pl-video { display: none; flex: none; aspect-ratio: 16 / 9; background: #000; }
 #player.on .pl-video { display: block; }
 .pl-video iframe, #pl-yt { display: block; width: 100%; height: 100%; border: 0; }
 .pl-list { display: none; list-style: none; margin: 0; padding: 6px; max-height: 34vh; overflow: auto; border-bottom: 1px solid var(--line); }
@@ -117,7 +138,7 @@ i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; box-shad
 .eq b:nth-child(2) { animation-delay: -0.3s; } .eq b:nth-child(3) { animation-delay: -0.6s; }
 @keyframes eq { 0%, 100% { height: 3px; } 50% { height: 12px; } }
 #player.playing .cur .eq { display: flex; }
-.pl-bar { display: flex; align-items: center; gap: 6px; padding: 8px 8px 8px 8px; }
+.pl-bar { display: flex; flex: none; align-items: center; gap: 6px; padding: 8px 8px 8px 8px; }
 .pl-main { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; padding: 0; border: 0; background: none; text-align: left; }
 .pl-art { width: 42px; height: 42px; border-radius: 10px; flex: none; background: linear-gradient(135deg, #ff4fd8, #38e8ff) center / cover; box-shadow: 0 0 18px rgba(255, 79, 216, 0.35); }
 .pl-now { display: flex; flex-direction: column; min-width: 0; }
@@ -146,7 +167,7 @@ footer a:hover { color: var(--ink); }
   .sub { font-size: 13px; margin: 6px 0 10px; }
   #stats { margin-bottom: 10px; }
   #places { left: 16px; bottom: 52px; width: calc(100vw - 32px); }
-  #player { bottom: 40px; }
+  #player { bottom: 54px; }
   #places { bottom: 112px; }
   #panel { left: 12px; right: 12px; top: auto; bottom: 12px; width: auto; max-height: 55vh; transform: translateY(30px); }
   #panel.open { transform: none; }
