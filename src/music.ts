@@ -4,20 +4,21 @@
 // sit on both a single and the Meet Me There EP; Free and The Long Way were uploaded twice; Non-Fiction Rap Vol. 1 is
 // six earlier singles).
 // Not playable here: Tweety (Reloaded) is only on Spotify and Apple Music, with no free YouTube copy.
+// OTHER BSTARS: several artists use this name, and YouTube files some of their songs under Bstar's artist page.
+// Before adding a song, check its YouTube credits: his say Intrepid Media Giant or Bernard Mathis, or name a collaborator
+// he knows, and it shows on his own Apple Music page (artist 1500504967). Taken off for failing that: Shake Sum and
+// Mental Battle (label "I Had To Do It", writer Shariden Batts) and On the Sofa (Mr Well Done, Namibia).
 // yt = the song's YouTube Music track id. Newest first; features after Bstar's own songs.
 
 export type Track = { title: string; yt: string; year?: number; with?: string; feature?: boolean };
 
 export const TRACKS: Track[] = [
   { title: 'The Body', yt: 'aA2XPouiHH0', year: 2026 },
-  { title: 'Shake Sum', yt: '6OkjyESJfeg', year: 2026 },
-  { title: 'Mental Battle', yt: 'b2J3AJLsGDg', year: 2026 },
   { title: 'Meet Me There', yt: 'GIhKsoM2PXA', year: 2025, with: 'Internal Rhyme' },
   { title: 'LA Story', yt: 'fPhSS0cfAA8', year: 2025, with: 'Internal Rhyme' },
   { title: 'Run It Up', yt: 'XGs6XnLWcvY', year: 2025, with: 'Internal Rhyme' },
   { title: 'Heaven Knows', yt: '9kGW8jNYyDE', year: 2025, with: 'Internal Rhyme' },
   { title: 'Not a Love Song', yt: 'epkj1YO6EuU', year: 2025 },
-  { title: 'On the Sofa', yt: 'WBCOTQqdRBg', year: 2025, with: 'Mr Well Done' },
   { title: 'Drama Queen', yt: 'f0udHmEzZlc', year: 2024, with: 'Nych Clark' },
   { title: 'Practice & Improve (Freestyle)', yt: 'ZAnjEAAhEN4', year: 2024 },
   { title: 'Pray', yt: 'fd6p4pkwBoc', year: 2023, with: 'Sophia Wells & Vitus King' },

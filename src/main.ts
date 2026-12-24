@@ -2,6 +2,7 @@ import './style.css';
 import { createGlobe } from './globe';
 import { PLACES, KIND_LABEL, KIND_COLOR, WORK_COLOR, type Place, type Kind } from './places';
 import { createPlayer } from './player';
+import { createHero } from './hero';
 
 const $ = <T extends HTMLElement>(s: string) => document.querySelector(s) as T;
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
@@ -72,3 +73,4 @@ renderList();
 $('#toggle-list').addEventListener('click', () => document.body.classList.toggle('list-open'));
 
 createPlayer($('#player'));
+globe.ready.then(() => createHero($('#hero')));   // after the globe, so it never slows the world down

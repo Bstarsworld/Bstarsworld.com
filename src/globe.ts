@@ -182,13 +182,19 @@ export function createGlobe(host: HTMLElement, places: Place[], on: { hover: (p:
 
   // camera flight
   let flight: { from: THREE.Vector3; to: THREE.Vector3; t: number } | null = null;
+  let before = 0;   // how far out the visitor was before the first card opened
   const flyTo = (p: Place) => {
+    if (!selected) before = camera.position.length();
     selected = dots.find((d) => d.p === p) ?? null;
     controls.autoRotate = false;
     const dist = Math.min(camera.position.length(), 2.7);
     flight = { from: camera.position.clone(), to: toVec(p.lat, p.lng, dist), t: 0 };
   };
-  const release = () => { selected = null; controls.autoRotate = true; };
+  const release = () => {
+    // glide back out, so the globe stops covering the hero reel beside it
+    if (selected && camera.position.length() < before) flight = { from: camera.position.clone(), to: camera.position.clone().setLength(before), t: 0 };
+    selected = null; controls.autoRotate = true;
+  };
   controls.addEventListener('start', () => { flight = null; });
 
   const resize = () => {
