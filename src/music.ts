@@ -4,10 +4,11 @@
 // sit on both a single and the Meet Me There EP; Free and The Long Way were uploaded twice; Non-Fiction Rap Vol. 1 is
 // six earlier singles).
 // Not playable here: Tweety (Reloaded) is only on Spotify and Apple Music, with no free YouTube copy.
-// OTHER BSTARS: several artists use this name, and YouTube files some of their songs under Bstar's artist page.
-// Before adding a song, check its YouTube credits: his say Intrepid Media Giant or Bernard Mathis, or name a collaborator
-// he knows, and it shows on his own Apple Music page (artist 1500504967). Taken off for failing that: Shake Sum and
-// Mental Battle (label "I Had To Do It", writer Shariden Batts) and On the Sofa (Mr Well Done, Namibia).
+// OTHER BSTARS: several artists use this name, and YouTube, Apple Music and Spotify all file some of their songs under
+// Bstar's artist page, so being listed there proves nothing. Before adding a song, check that its credits say Intrepid
+// Media Giant or Bernard Mathis, or name a collaborator he knows; if they don't, ask him. Taken off: Shake Sum and
+// Mental Battle (label "I Had To Do It", writer Shariden Batts), On the Sofa (Mr Well Done, Namibia), and Casanova and
+// Okay (Jemi9ice; Bstar says it isn't him).
 // yt = the song's YouTube Music track id. Newest first; features after Bstar's own songs.
 
 export type Track = { title: string; yt: string; year?: number; with?: string; feature?: boolean };
@@ -44,13 +45,11 @@ export const TRACKS: Track[] = [
   { title: 'Civil War', yt: 'ufHrlCEzILc', year: 2020, with: 'VolX & Jessica Raeanne' },
   { title: 'Climbing up the Ladder', yt: 'CmcD2u1vq9w', year: 2020 },
   { title: 'Tweety', yt: 'bGQAupm7-to', year: 2020, with: 'Boosie Badazz' },
-  // Features (Bstar on other artists' songs, as credited on his Spotify profile)
+  // Features (Bstar on other artists' songs)
   { title: 'Body', yt: 'RlEmQbAdbVQ', with: 'Sunset Mafia', feature: true },
   { title: 'Ice Cream Cold', yt: 'fnoe-3iAml0', with: 'Sunset Mafia', feature: true },
   { title: 'Fiji Water (Radio Edit)', yt: '0SW_IZfyIpU', with: 'Sunset Mafia', feature: true },
   { title: 'Both Sides', yt: 'd5cLAf2znIE', with: 'Larry Beville & NuSnse', feature: true },
-  { title: 'Casanova', yt: 'NFzIAyg2xqE', with: 'Jemi9ice', feature: true },
-  { title: 'Okay', yt: '5I-uL9MrUsM', with: 'Jemi9ice', feature: true },
 ];
 
 export const STREAM_LINKS = [
